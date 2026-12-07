@@ -1,0 +1,21 @@
+name: Deploy Travel Stack to ECR
+
+on:
+    push:
+          branches:
+                  -master
+          paths:
+                 -'TRAVEL-LANGRAPH-AGENT/**'
+    workflow_dispatch: 
+    
+
+permissions:
+      contents: read
+
+jobs:
+       build-and-push:
+         name: Build and Push
+         runs-on: ubuntu-latest
+         strategy:
+            matrix:
+                    # Define both services here to run in parallel
